@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 我的电商网站</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-section {
+            padding: 80px 0;
+        }
+        .cart-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .cart-section h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+        #cart-items {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            gap: 20px;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-info h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .cart-item-price {
+            color: #e74c3c;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .cart-item-quantity button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 3px;
+        }
+        .cart-item-quantity button:hover {
+            background: #f0f0f0;
+        }
+        .cart-item-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e74c3c;
+            min-width: 100px;
+            text-align: right;
+        }
+        .cart-item-remove {
+            width: 30px;
+            height: 30px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            transition: background 0.3s;
+        }
+        .cart-item-remove:hover {
+            background: #c0392b;
+        }
+        .cart-summary {
+            margin-top: 30px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .cart-summary-row.total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .checkout-btn:hover {
+            background: #c0392b;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        .empty-cart h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #667eea;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .continue-shopping:hover {
+            background: #5568d3;
+        }
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-wrap: wrap;
+            }
+            .cart-item-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">我的商店</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="products.html">商品</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="cart">
+                <a href="cart.html">购物车 <span id="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="cart-section">
+            <div class="container">
+                <div class="cart-container">
+                    <h1>购物车</h1>
+                    <div id="cart-items">
+                    </div>
+                    <div class="cart-summary" id="cart-summary" style="display: none;">
+                        <div class="cart-summary-row">
+                            <span>商品总数</span>
+                            <span id="cart-items-count">0</span>
+                        </div>
+                        <div class="cart-summary-row total">
+                            <span>总计</span>
+                            <span id="cart-total">¥0</span>
+                        </div>
+                        <button class="checkout-btn" onclick="checkout()">立即结算</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 我的电商网站. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        function checkout() {
+            window.location.href = 'payment.html';
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

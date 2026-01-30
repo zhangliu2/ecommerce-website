@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 我的电商网站</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .about-section {
+            padding: 80px 0;
+        }
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 2;
+        }
+        .about-content h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        .about-content p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .about-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            min-width: 200px;
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">我的商店</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="products.html">商品</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="cart">
+                <a href="cart.html">购物车 <span id="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h2>关于我们</h2>
+                    <p>我的商店成立于2024年，致力于为消费者提供高品质的电子产品和优质的服务体验。我们相信，好的产品可以改善人们的生活质量。</p>
+                    <p>我们的团队由一群热爱科技、关注用户体验的专业人士组成。我们精心挑选每一件商品，确保它们符合我们严格的质量标准。</p>
+                    <p>我们的使命是通过提供卓越的产品和服务，让每一位客户都能享受到科技带来的便利和乐趣。无论您在寻找什么，我们都在这里为您提供帮助。</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">5000+</div>
+                            <div class="stat-label">满意客户</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">200+</div>
+                            <div class="stat-label">精选商品</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">好评率</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">客服支持</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 我的电商网站. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
